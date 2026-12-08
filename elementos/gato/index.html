@@ -18,31 +18,47 @@
 
   <header class="moldura">
     <nav class="trilha" aria-label="Você está em">
-      <a href="../../">asc2 elements</a>
+      <a href="../../">asc2<span class="marca-resto"> elements</span></a>
       <strong>Gato</strong>
     </nav>
-    <details class="ajuda">
-      <summary>Como mexer</summary>
-      <ul>
-        <li><b>Um dedo</b> ou o mouse empurra as letras</li>
-        <li><b>Pinça</b>, rodinha ou as teclas + e - dão zoom</li>
-        <li><b>Toque duplo</b> aproxima e volta</li>
-        <li><b>R</b> repete a entrada</li>
-      </ul>
-    </details>
+    <div class="moldura-lado">
+      <button class="pilula" type="button" id="ver-codigo" aria-haspopup="dialog" aria-label="Código">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" /></svg>
+        <span class="pilula-texto">Código</span>
+      </button>
+      <details class="ajuda">
+        <summary>Como mexer</summary>
+        <ul>
+          <li><b>Um dedo</b> ou o mouse empurra as letras</li>
+          <li><b>Pinça</b>, rodinha ou as teclas + e - dão zoom</li>
+          <li><b>Toque duplo</b> aproxima e volta</li>
+          <li><b>R</b> repete a entrada</li>
+        </ul>
+      </details>
+    </div>
   </header>
 
   <script type="module" src="../../site.js"></script>
   <script type="module">
     import { criarAscii } from "../../motor/ascii.js";
     import { origemImagem } from "../../motor/origens.js";
+    import { ligarCodigo } from "../../codigo.js";
 
     // ?img=outra-foto.jpg troca a foto sem mexer no código
     const foto = new URLSearchParams(location.search).get("img") || "kedi.jpg";
+    const CONFIG = { assinatura: "cat ascii" };
     window.asc2 = criarAscii({
       palco: document.getElementById("palco"),
       origem: origemImagem(foto),
-      config: { assinatura: "cat ascii" },
+      config: CONFIG,
+    });
+
+    ligarCodigo({
+      botao: document.getElementById("ver-codigo"),
+      peca: window.asc2,
+      nome: "gato",
+      receita: () => ({ titulo: "Gato ASCII", origem: ["origemImagem", foto], comentarioOrigem: "troca pela sua foto", config: CONFIG }),
+      dica: 'A foto é a <a href="kedi.jpg" download>kedi.jpg</a>.',
     });
   </script>
 </body>

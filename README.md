@@ -8,7 +8,7 @@ Peças feitas de letras ASCII coloridas, desenhadas com WebGL. As letras fogem d
 | Letreiro | `elementos/letreiro/` | Você escreve uma palavra e ela vira letreiro. O texto vai no link (`?t=oi`), então dá pra mandar pra alguém. |
 | Fogo | `elementos/fogo/` | Fogo simulado em caracteres. Passar o dedo esquenta, e o botão troca a cor da chama. |
 
-A página inicial (`index.html`) mostra cada peça rodando em miniatura.
+A página inicial (`index.html`) mostra cada peça rodando em miniatura. Dentro de cada peça, o botão "Código" no topo abre o código dela pra copiar: a página da peça, com a config que está na tela, e os dois arquivos do motor.
 
 ## Como rodar
 
@@ -41,6 +41,7 @@ No gato dá pra trocar a foto pela URL: `elementos/gato/?img=minhafoto.jpg`.
 index.html           página inicial
 estilo.css           estilo de todas as páginas
 site.js              fecha o "Como mexer" ao tocar fora
+codigo.js            o botão "Código" das peças e o modal com o código
 motor/ascii.js       o motor: desenha as letras, empurrão, zoom e entrada
 motor/origens.js     o que vira letra: foto, texto ou fogo
 elementos/<peça>/    uma pasta por peça
@@ -77,11 +78,11 @@ Os ajustes que mais mudam o resultado (a lista completa está em `PADRAO`, no co
 - `zoom` e `zoomMax`
 - `assinatura`: o texto pequeno embaixo da peça
 
-Depois de criada, a peça tem `trocarOrigem(nova)`, `ajustar(config)`, `replay()` e `destruir()`.
+Depois de criada, a peça tem `trocarOrigem(nova)`, `ajustar(config)`, `replay()`, `pausar()` (e `pausar(false)` pra voltar) e `destruir()`.
 
 ## Fazer uma peça nova
 
-1. Copia uma pasta de `elementos/` e troca a origem e os ajustes.
+1. Copia uma pasta de `elementos/` e troca a origem e a `CONFIG`. A `receita` do `ligarCodigo`, no fim do script, usa esses mesmos valores pro botão "Código" mostrar a peça certa.
 2. Na `index.html`, adiciona um cartão com `data-peca="nome"` e a receita da prévia no objeto `pecas`.
 
 Se nenhuma origem pronta servir, dá pra escrever a sua. É um objeto com `largura`, `altura`, `pronta` (uma Promise) e `amostrar(colunas, linhas)`, que devolve os pixels já reduzidos. O formato está explicado no começo de `motor/origens.js`.

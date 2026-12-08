@@ -17,18 +17,24 @@
 
   <header class="moldura">
     <nav class="trilha" aria-label="Você está em">
-      <a href="../../">asc2 elements</a>
+      <a href="../../">asc2<span class="marca-resto"> elements</span></a>
       <strong>Letreiro</strong>
     </nav>
-    <details class="ajuda">
-      <summary>Como mexer</summary>
-      <ul>
-        <li><b>Escreve</b> embaixo e aperta Enter</li>
-        <li><b>Um dedo</b> ou o mouse empurra as letras</li>
-        <li><b>Pinça</b> ou rodinha dão zoom</li>
-        <li><b>Compartilhar</b> manda o letreiro pronto pra alguém</li>
-      </ul>
-    </details>
+    <div class="moldura-lado">
+      <button class="pilula" type="button" id="ver-codigo" aria-haspopup="dialog" aria-label="Código">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" /></svg>
+        <span class="pilula-texto">Código</span>
+      </button>
+      <details class="ajuda">
+        <summary>Como mexer</summary>
+        <ul>
+          <li><b>Escreve</b> embaixo e aperta Enter</li>
+          <li><b>Um dedo</b> ou o mouse empurra as letras</li>
+          <li><b>Pinça</b> ou rodinha dão zoom</li>
+          <li><b>Compartilhar</b> manda o letreiro pronto pra alguém</li>
+        </ul>
+      </details>
+    </div>
   </header>
 
   <form class="base" id="form">
@@ -44,6 +50,7 @@
   <script type="module">
     import { criarAscii } from "../../motor/ascii.js";
     import { origemTexto } from "../../motor/origens.js";
+    import { ligarCodigo } from "../../codigo.js";
 
     const CORES = ["#c9a7ff", "#ff7ac6", "#7df9ff"];
     const params = new URLSearchParams(location.search);
@@ -54,19 +61,34 @@
     const botaoCompartilhar = document.getElementById("compartilhar");
     campo.value = texto;
 
+    const CONFIG = {
+      ocupar: { emPe: [0.92, 0.5], deitado: [0.86, 0.6] },
+      subir: 0.05,
+      celula: { min: 3, max: 8, divisor: 110 },
+      brilhos: 20,
+      formaBrilho: "ponto",
+      coresBrilho: ["#c9a7ff", "#ff7ac6", "#7df9ff", "#ffffff"],
+      corCalor: "#e7dcff",
+      vortice: { coracoes: 36 },
+    };
     window.asc2 = criarAscii({
       palco: document.getElementById("palco"),
       origem: origemTexto(texto, { cores: CORES }),
-      config: {
-        ocupar: { emPe: [0.92, 0.5], deitado: [0.86, 0.6] },
-        subir: 0.05,
-        celula: { min: 3, max: 8, divisor: 110 },
-        brilhos: 20,
-        formaBrilho: "ponto",
-        coresBrilho: ["#c9a7ff", "#ff7ac6", "#7df9ff", "#ffffff"],
-        corCalor: "#e7dcff",
-        vortice: { coracoes: 36 },
-      },
+      config: CONFIG,
+    });
+
+    // o código mostra a palavra que estiver na tela
+    ligarCodigo({
+      botao: document.getElementById("ver-codigo"),
+      peca: window.asc2,
+      nome: "letreiro",
+      receita: () => ({
+        titulo: "Letreiro ASCII",
+        origem: ["origemTexto", texto, { cores: CORES }],
+        comentarioOrigem: "troca pela sua palavra",
+        config: CONFIG,
+        fonte: true,
+      }),
     });
 
     function linkDoLetreiro() {

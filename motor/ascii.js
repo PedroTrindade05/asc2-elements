@@ -915,21 +915,22 @@ export function criarAscii({ palco, origem, config = {} }) {
   }
 
   // ------------------------------------------------------------------
-  // Animação (para sozinha quando o palco sai da tela ou a aba fica escondida)
+  // Animação (para sozinha quando o palco sai da tela, a aba fica escondida ou alguém pausa)
   // ------------------------------------------------------------------
   let raf = 0;
   let rodando = false;
   let visivel = true;
+  let pausado = false;
 
   function agendar() {
-    if (rodando || destruido || !pronto || !visivel || document.hidden) return;
+    if (rodando || destruido || !pronto || !visivel || pausado || document.hidden) return;
     rodando = true;
     lastNow = 0;
     raf = requestAnimationFrame(render);
   }
 
   function render(now) {
-    if (destruido || !visivel || document.hidden) {
+    if (destruido || !visivel || pausado || document.hidden) {
       rodando = false;
       return;
     }
@@ -1495,10 +1496,18 @@ export function criarAscii({ palco, origem, config = {} }) {
       if (pronto) build(!entrada);
     },
     replay,
+    // congela a peça (o último quadro fica na tela) e solta de novo com pausar(false)
+    pausar(sim = true) {
+      pausado = !!sim;
+      if (!pausado) {
+        redesenhar = true;
+        agendar();
+      }
+    },
     estado() {
       return {
         introDone, n: particles.length, cell, cellZ, cols, rows, z: cam.z, tx: cam.tx, ty: cam.ty,
-        zoomMax, moving: moving.length, pintor: pintor.tipo, dinamica, brilhos: sparkles.length,
+        zoomMax, moving: moving.length, pintor: pintor.tipo, dinamica, brilhos: sparkles.length, pausado,
       };
     },
     destruir() {

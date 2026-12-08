@@ -17,17 +17,23 @@
 
   <header class="moldura">
     <nav class="trilha" aria-label="Você está em">
-      <a href="../../">asc2 elements</a>
+      <a href="../../">asc2<span class="marca-resto"> elements</span></a>
       <strong>Fogo</strong>
     </nav>
-    <details class="ajuda">
-      <summary>Como mexer</summary>
-      <ul>
-        <li><b>Passa o dedo</b> ou o mouse pra esquentar</li>
-        <li><b>Segura</b> num lugar e ele vira uma fogueira</li>
-        <li><b>Chama</b> troca a cor do fogo</li>
-      </ul>
-    </details>
+    <div class="moldura-lado">
+      <button class="pilula" type="button" id="ver-codigo" aria-haspopup="dialog" aria-label="Código">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" /></svg>
+        <span class="pilula-texto">Código</span>
+      </button>
+      <details class="ajuda">
+        <summary>Como mexer</summary>
+        <ul>
+          <li><b>Passa o dedo</b> ou o mouse pra esquentar</li>
+          <li><b>Segura</b> num lugar e ele vira uma fogueira</li>
+          <li><b>Chama</b> troca a cor do fogo</li>
+        </ul>
+      </details>
+    </div>
   </header>
 
   <div class="base">
@@ -38,6 +44,7 @@
   <script type="module">
     import { criarAscii } from "../../motor/ascii.js";
     import { origemFogo } from "../../motor/origens.js";
+    import { ligarCodigo } from "../../codigo.js";
 
     const CHAMAS = [
       ["laranja", undefined],
@@ -46,25 +53,39 @@
       ["verde", ["#000000", "#03240f", "#0b7a3a", "#22c46a", "#9cf5bf", "#e9fff1", "#ffffff"]],
     ];
 
+    const CONFIG = {
+      encaixe: "tela",
+      celulaTela: { celular: 7, computador: 8 },
+      chars: ".:-=+*#%@",
+      limiar: 18,
+      larguraLetra: 1.3,
+      entrada: "nenhuma",
+      empurrar: false, // aqui o dedo esquenta em vez de empurrar
+      zoom: false,
+      brilhos: 0,
+      toque: { raio: 90, empurrao: 0 },
+      mouse: { raio: 90, empurrao: 0 },
+    };
     window.asc2 = criarAscii({
       palco: document.getElementById("palco"),
       origem: origemFogo(),
-      config: {
-        encaixe: "tela",
-        celulaTela: { celular: 7, computador: 8 },
-        chars: ".:-=+*#%@",
-        limiar: 18,
-        larguraLetra: 1.3,
-        entrada: "nenhuma",
-        empurrar: false, // aqui o dedo esquenta em vez de empurrar
-        zoom: false,
-        brilhos: 0,
-        toque: { raio: 90, empurrao: 0 },
-        mouse: { raio: 90, empurrao: 0 },
-      },
+      config: CONFIG,
     });
 
     let chama = 0;
+
+    // o código mostra a cor de chama que estiver na tela
+    ligarCodigo({
+      botao: document.getElementById("ver-codigo"),
+      peca: window.asc2,
+      nome: "fogo",
+      receita: () => ({
+        titulo: "Fogo ASCII",
+        origem: ["origemFogo", CHAMAS[chama][1] && { cores: CHAMAS[chama][1] }],
+        config: CONFIG,
+        comentarios: { empurrar: "aqui o dedo esquenta em vez de empurrar" },
+      }),
+    });
     const botao = document.getElementById("chama");
     botao.addEventListener("click", () => {
       chama = (chama + 1) % CHAMAS.length;
