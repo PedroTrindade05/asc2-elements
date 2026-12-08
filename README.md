@@ -11,6 +11,10 @@ Ao abrir, o gato chega girando numa espiral, as letras vão trocando enquanto vo
 - No VS Code: botão direito no `index.html` e "Open with Live Server"
 - Ou no terminal, dentro da pasta: `python -m http.server 5500` e abra http://127.0.0.1:5500
 
+## Publicar
+
+Na Vercel é só importar o repositório. O `vercel.json` já avisa que é site estático, então ela não instala nada nem roda build, só serve os arquivos.
+
 ## Controles
 
 | | Celular | Computador |
