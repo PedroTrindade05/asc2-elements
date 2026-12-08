@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="peca">
+<head>
+  <meta charset="UTF-8" />
+  <!-- o zoom é feito pela própria página (pinça com dois dedos), por isso o do navegador fica desligado -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="Um gato inteiro feito de letras coloridas que fogem do dedo." />
+  <title>Gato | asc2 elements</title>
+  <link rel="icon" href="../../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap" />
+  <link rel="stylesheet" href="../../estilo.css" />
+</head>
+<body style="--cor: var(--rosa)">
+  <div id="palco" class="palco-cheio"></div>
+
+  <header class="moldura">
+    <nav class="trilha" aria-label="Você está em">
+      <a href="../../">asc2 elements</a>
+      <strong>Gato</strong>
+    </nav>
+    <details class="ajuda">
+      <summary>Como mexer</summary>
+      <ul>
+        <li><b>Um dedo</b> ou o mouse empurra as letras</li>
+        <li><b>Pinça</b>, rodinha ou as teclas + e - dão zoom</li>
+        <li><b>Toque duplo</b> aproxima e volta</li>
+        <li><b>R</b> repete a entrada</li>
+      </ul>
+    </details>
+  </header>
+
+  <script type="module" src="../../site.js"></script>
+  <script type="module">
+    import { criarAscii } from "../../motor/ascii.js";
+    import { origemImagem } from "../../motor/origens.js";
+
+    // ?img=outra-foto.jpg troca a foto sem mexer no código
+    const foto = new URLSearchParams(location.search).get("img") || "kedi.jpg";
+    window.asc2 = criarAscii({
+      palco: document.getElementById("palco"),
+      origem: origemImagem(foto),
+      config: { assinatura: "cat ascii" },
+    });
+  </script>
+</body>
+</html>

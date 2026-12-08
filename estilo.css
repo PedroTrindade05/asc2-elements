@@ -1,0 +1,495 @@
+/* asc2 elements: estilo compartilhado (página inicial e peças) */
+
+:root {
+  --breu: #000;
+  --giz: #ece6ef;
+  --poeira: #8f8895;
+  --linha: #2b2731;
+  --rosa: #ff4f9a;
+  --lilas: #c9a7ff;
+  --brasa: #ff9a3c;
+  --cor: var(--giz);
+  --mono: "Martian Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--breu);
+  color: var(--giz);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--giz);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--lilas);
+  color: #000;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------
+   Botões e campos
+   ------------------------------------------------------------------ */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cor);
+  color: #000;
+  font: 700 13px/1 var(--mono);
+  font-stretch: 105%;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.botao:hover {
+  filter: brightness(1.12);
+}
+
+.botao:active {
+  transform: scale(0.97);
+}
+
+.botao.fantasma {
+  background: transparent;
+  color: var(--giz);
+  box-shadow: inset 0 0 0 1px var(--linha);
+}
+
+.botao.fantasma:hover {
+  box-shadow: inset 0 0 0 1px var(--poeira);
+  filter: none;
+}
+
+.campo {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  background: #000;
+  color: var(--giz);
+  font: 500 14px/1 var(--mono);
+}
+
+.campo:focus {
+  outline: none;
+  border-color: var(--cor);
+}
+
+.campo::placeholder {
+  color: var(--poeira);
+}
+
+/* ------------------------------------------------------------------
+   Página de uma peça: tela cheia, sem rolagem, a moldura por cima
+   ------------------------------------------------------------------ */
+html.peca,
+html.peca body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html.peca body {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.palco-cheio {
+  position: fixed;
+  inset: 0;
+}
+
+.moldura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  font-size: 12px;
+  color: var(--poeira);
+  pointer-events: none;
+}
+
+.moldura > * {
+  pointer-events: auto;
+}
+
+.trilha {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7em;
+  min-height: 32px;
+  padding-top: 7px;
+}
+
+.trilha a {
+  text-decoration: none;
+}
+
+.trilha a:hover {
+  color: var(--giz);
+}
+
+.trilha strong {
+  color: var(--cor);
+  font-weight: 700;
+  font-stretch: 112.5%;
+}
+
+.ajuda {
+  position: relative;
+  text-align: right;
+}
+
+.ajuda summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--linha);
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ajuda summary::-webkit-details-marker {
+  display: none;
+}
+
+.ajuda summary:hover,
+.ajuda[open] summary {
+  color: var(--giz);
+  box-shadow: inset 0 0 0 1px var(--poeira);
+}
+
+.ajuda ul {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: max-content;
+  max-width: min(320px, calc(100vw - 32px));
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.86);
+  box-shadow: inset 0 0 0 1px var(--linha);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  list-style: none;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.ajuda li + li {
+  margin-top: 8px;
+}
+
+.ajuda b {
+  color: var(--giz);
+  font-weight: 600;
+}
+
+/* barra de baixo de algumas peças (campo do letreiro, botão do fogo) */
+.base {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px max(18px, env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.base > * {
+  pointer-events: auto;
+}
+
+.base .botao.fantasma,
+.base .campo {
+  background: rgba(0, 0, 0, 0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.base .campo {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 360px;
+}
+
+.botao.redondo {
+  width: 44px;
+  padding: 0;
+  flex: none;
+}
+
+.botao svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ------------------------------------------------------------------
+   Página inicial
+   ------------------------------------------------------------------ */
+.topo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px clamp(16px, 4vw, 48px);
+  font-size: 12px;
+}
+
+.marca {
+  font-weight: 700;
+  font-stretch: 112.5%;
+  text-decoration: none;
+}
+
+.topo nav {
+  display: flex;
+  gap: 20px;
+  color: var(--poeira);
+}
+
+.topo nav a {
+  text-decoration: none;
+}
+
+.topo nav a:hover {
+  color: var(--giz);
+}
+
+.abertura {
+  position: relative;
+}
+
+.hero {
+  position: relative;
+  height: clamp(360px, 68vh, 720px);
+}
+
+.lede {
+  max-width: 44ch;
+  margin: -2px auto 0;
+  padding: 0 20px;
+  color: var(--poeira);
+  font-size: 15px;
+  text-align: center;
+}
+
+.pecas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 6vw, 88px) clamp(20px, 3vw, 40px);
+  max-width: 1240px;
+  margin: clamp(72px, 12vh, 140px) auto 0;
+  padding: 0 clamp(16px, 4vw, 48px);
+}
+
+.peca-item {
+  display: block;
+  text-decoration: none;
+}
+
+/* a primeira peça ocupa a largura toda */
+.peca-item.destaque {
+  grid-column: 1 / -1;
+}
+
+.destaque .previa {
+  aspect-ratio: 21 / 9;
+}
+
+.previa {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+/* a moldura fica por cima do canvas */
+.previa::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--linha);
+  pointer-events: none;
+  transition: box-shadow 0.25s ease;
+}
+
+.peca-item:hover .previa::after,
+.peca-item:focus-visible .previa::after {
+  box-shadow: inset 0 0 0 1px var(--cor);
+}
+
+.peca-item:focus-visible {
+  outline: none;
+}
+
+.peca-item .info {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding-top: 18px;
+}
+
+.peca-item h2 {
+  margin: 0;
+  font-size: clamp(26px, 3.4vw, 40px);
+  font-weight: 800;
+  font-stretch: 112.5%;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  transition: color 0.2s ease;
+}
+
+.peca-item:hover h2,
+.peca-item:focus-visible h2 {
+  color: var(--cor);
+}
+
+.peca-item .usa {
+  margin: 0;
+  color: var(--cor);
+  font-size: 12px;
+}
+
+.peca-item .descricao {
+  grid-column: 1 / -1;
+  max-width: 46ch;
+  margin: 6px 0 0;
+  color: var(--poeira);
+}
+
+.codigo {
+  max-width: 1240px;
+  margin: clamp(96px, 14vh, 160px) auto 0;
+  padding: 0 clamp(16px, 4vw, 48px);
+}
+
+.codigo h2 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+  font-stretch: 112.5%;
+}
+
+.codigo p {
+  max-width: 60ch;
+  margin: 0 0 18px;
+  color: var(--poeira);
+}
+
+.codigo code {
+  color: var(--giz);
+}
+
+.codigo pre {
+  margin: 0;
+  padding: 20px 22px;
+  overflow-x: auto;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--linha);
+  color: var(--giz);
+  font: 400 13px/1.7 var(--mono);
+}
+
+.codigo pre .c {
+  color: var(--poeira);
+}
+
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1240px;
+  margin: clamp(80px, 12vh, 140px) auto 0;
+  padding: 24px clamp(16px, 4vw, 48px) 40px;
+  color: var(--poeira);
+  font-size: 12px;
+}
+
+.rodape a:hover {
+  color: var(--giz);
+}
+
+@media (max-width: 760px) {
+  .pecas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .destaque .previa {
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero {
+    height: clamp(200px, 32vh, 320px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
